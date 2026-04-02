@@ -17,15 +17,7 @@ const links = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -33,15 +25,12 @@ export function Navbar() {
     document.body.style.overflow = "";
   }, [pathname]);
 
-  const solid = !isHome || scrolled;
-
   return (
     <header
       className="fixed top-0 left-0 right-0 z-50 h-[80px] flex items-center px-6 md:px-12"
       style={{
-        background: solid ? "var(--bg)" : "transparent",
-        borderBottom: solid ? "1px solid var(--border)" : "none",
-        transition: "background 0.3s ease, border-color 0.3s ease",
+        background: "var(--surface)",
+        borderBottom: "1px solid var(--border)"
       }}
     >
       <div className="flex items-center w-full max-w-7xl mx-auto">
@@ -69,8 +58,7 @@ export function Navbar() {
                 href={link.href}
                 className="font-oswald text-[0.85rem] tracking-[0.15em] uppercase transition-colors duration-150 shrink-0"
                 style={{
-                  // Inverse nav item color logic based on if we are overlaid on hero or solid bg
-                  color: isActive ? "var(--accent)" : (solid ? "var(--text)" : "var(--bg)"),
+                  color: isActive ? "var(--accent)" : "var(--text)",
                   borderBottom: isActive ? "2px solid var(--accent)" : "2px solid transparent",
                   paddingBottom: "3px",
                 }}
@@ -87,9 +75,9 @@ export function Navbar() {
             href={`tel:${config.phoneRaw}`}
             className="flex items-center gap-2 px-4 py-1.5 rounded-full font-sans font-semibold text-[0.7rem] tracking-widest uppercase transition-colors"
             style={{ 
-              background: solid ? "var(--surface2)" : "rgba(255,255,255,0.2)", 
-              color: solid ? "var(--text)" : "var(--bg)",
-              border: `1px solid ${solid ? 'var(--border)' : 'rgba(255,255,255,0.3)'}`, 
+              background: "var(--surface2)", 
+              color: "var(--text)",
+              border: '1px solid var(--border)', 
               whiteSpace: "nowrap" 
             }}
           >
@@ -98,7 +86,7 @@ export function Navbar() {
           </a>
           <Link
             href="/contact"
-            className="flex items-center justify-center px-4 py-1.5 rounded-full text-white font-sans font-bold text-[0.7rem] tracking-widest uppercase transition-opacity hover:opacity-90"
+            className="flex items-center justify-center px-4 py-1.5 rounded-full text-white font-sans font-bold text-[0.7rem] tracking-widest uppercase transition-opacity hover:opacity-90 shadow-sm"
             style={{ background: "var(--accent)", whiteSpace: "nowrap" }}
           >
             Free Estimate
@@ -110,7 +98,7 @@ export function Navbar() {
           className="md:hidden ml-auto active:scale-95 transition-transform"
           onClick={() => { setIsOpen(true); document.body.style.overflow = "hidden"; }}
           aria-label="Open menu"
-          style={{ color: solid ? "var(--text)" : "var(--bg)" }}
+          style={{ color: "var(--text)" }}
         >
           <Menu className="w-7 h-7" />
         </button>
