@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-oswald: var(--font-oswald);
+  --font-sans:   var(--font-dm-sans);
+}
+
+:root {
+  --accent:      #8B2030;
+  --accent-dark: #6a1824;
+  --accent-glow: rgba(139, 32, 48, 0.22);
+  --bg:          #0f0f0f;
+  --surface:     #1a1a1a;
+  --surface2:    #222222;
+  --border:      #2e2e2e;
+  --text:        #f0f0f0;
+  --muted:       #9a9a9a;
+}
+
+@layer base {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    @apply font-sans overflow-x-hidden antialiased;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-oswald tracking-wide;
+  }
+}
+
+@layer utilities {
+  .card-dark {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-dark:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px var(--accent-glow);
+  }
+}
