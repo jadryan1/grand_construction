@@ -123,8 +123,8 @@ export const config = {
       shortName:   "Remodels",
       tagline:     "A comprehensive overhaul for your entire living space.",
       description: "Overwhelmed by the scale of a total home renovation? Don't be. Bushka Remodeling tackles everything from floors to ceilings. We coordinate the multi-trade puzzle so you can enjoy a seamlessly updated, high-end 21st-century home.",
-      image:       "/images/bushka/kitchen2.webp",
-      heroImage:   "/images/bushka/kitchenrandom.webp",
+      image:       "/images/bushka/full_remodel_1.webp",
+      heroImage:   "/images/bushka/full_remodel_2.webp",
       keywords:    "full home remodel Garfield NJ, whole house renovation Bergen County, interior contractor NJ",
       features: [
         "Multi-room interior overhauls",
