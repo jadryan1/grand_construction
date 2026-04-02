@@ -17,7 +17,7 @@ export default function ProjectsPage() {
       <section className="py-16 px-6" style={{ background: "var(--bg)", borderBottom: "1px solid var(--border)" }}>
         <div className="container mx-auto max-w-7xl text-center">
           <p className="font-sans text-xs font-bold tracking-widest uppercase mb-3" style={{ color: "var(--accent)" }}>Our Work</p>
-          <h1 className="font-oswald text-4xl md:text-6xl text-white uppercase tracking-wide font-bold mb-4">
+          <h1 className="font-oswald text-4xl md:text-6xl text-[color:var(--text)] uppercase tracking-wide font-bold mb-4">
             Recent Projects
           </h1>
           <p className="font-sans text-lg max-w-2xl mx-auto" style={{ color: "var(--muted)" }}>
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
       {/* ── CTA ── */}
       <section className="py-20 px-6 text-center" style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}>
         <p className="font-sans text-xs font-bold tracking-widest uppercase mb-3" style={{ color: "var(--accent)" }}>Ready for your own transformation?</p>
-        <h2 className="font-oswald text-3xl md:text-5xl text-white uppercase tracking-wide font-bold mb-8">
+        <h2 className="font-oswald text-3xl md:text-5xl text-[color:var(--text)] uppercase tracking-wide font-bold mb-8">
           Let&apos;s Build Something Great
         </h2>
         <Link

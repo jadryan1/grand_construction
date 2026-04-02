@@ -6,7 +6,7 @@ import { Star, Phone, ArrowRight, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: `About Us | ${config.businessName}`,
-  description: `Learn about ${config.businessName} — owner Tony is personally on every job. Licensed NJ contractor serving Bergen and Hudson County.`,
+  description: `Learn about ${config.businessName}. Licensed NJ contractor serving Bergen and Hudson County.`,
 };
 
 export default function AboutPage() {
@@ -20,21 +20,21 @@ export default function AboutPage() {
       >
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/Company_Van.png"
-            alt="Grand NJ Construction"
+            src={config.about.image}
+            alt="Bushka Remodeling"
             fill
-            className="object-cover object-bottom"
+            className="object-cover object-center"
             priority
           />
-          <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.78)" }} />
+          <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.68)" }} />
         </div>
         <div className="relative z-10 container mx-auto max-w-7xl">
           <p className="font-sans text-xs font-bold tracking-widest uppercase mb-3" style={{ color: "var(--accent)" }}>About Us</p>
           <h1 className="font-oswald text-5xl md:text-7xl text-white uppercase tracking-wide font-bold">
-            Grand NJ Construction
+            {config.businessName}
           </h1>
-          <p className="font-sans text-lg mt-4 max-w-2xl" style={{ color: "rgba(255,255,255,0.7)" }}>
-            Boots-on-the-ground home services. Owner on every job.
+          <p className="font-sans text-lg mt-4 max-w-2xl" style={{ color: "rgba(255,255,255,0.8)" }}>
+            High-End Custom Remodeling. Owner on every job.
           </p>
         </div>
       </section>
@@ -44,21 +44,21 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <p className="font-sans text-xs font-bold tracking-widest uppercase mb-3" style={{ color: "var(--accent)" }}>Our Story</p>
-            <h2 className="font-oswald text-4xl md:text-5xl text-white uppercase tracking-wide font-bold mb-8">
+            <h2 className="font-oswald text-4xl md:text-5xl text-[color:var(--text)] uppercase tracking-wide font-bold mb-8">
               {config.about.headline}
             </h2>
             <div className="flex flex-col gap-5 font-sans text-base leading-relaxed mb-8" style={{ color: "var(--muted)" }}>
               {config.about.story.map((p, i) => <p key={i}>{p}</p>)}
             </div>
-            <div className="inline-flex items-center gap-3 px-5 py-3 rounded-lg font-sans text-sm font-bold" style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "rgba(255,255,255,0.5)" }}>
+            <div className="inline-flex items-center gap-3 px-5 py-3 rounded-lg font-sans text-sm font-bold" style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--muted)" }}>
               <ShieldCheck className="w-5 h-5 shrink-0" style={{ color: "var(--accent)" }} />
-              {config.license}
+              Fully Licensed and Insured NJ Contractor
             </div>
           </div>
           <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
             <Image
               src={config.about.image}
-              alt="Construction crew at work"
+              alt="Remodeling at work"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -72,13 +72,13 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-14">
             <p className="font-sans text-xs font-bold tracking-widest uppercase mb-3" style={{ color: "var(--accent)" }}>What Sets Us Apart</p>
-            <h2 className="font-oswald text-4xl md:text-5xl text-white uppercase tracking-wide">How We Work</h2>
+            <h2 className="font-oswald text-4xl md:text-5xl text-[color:var(--text)] uppercase tracking-wide">How We Work</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {config.about.pillars.map((pillar, i) => (
               <div key={i} className="p-8 rounded-xl" style={{ background: "var(--surface2)", border: "1px solid var(--border)", borderTop: "3px solid var(--accent)" }}>
                 <span className="font-oswald text-5xl font-bold block mb-4" style={{ color: "var(--accent)" }}>{pillar.number}</span>
-                <h3 className="font-oswald text-xl text-white uppercase tracking-wide font-bold mb-3">{pillar.title}</h3>
+                <h3 className="font-oswald text-xl text-[color:var(--text)] uppercase tracking-wide font-bold mb-3">{pillar.title}</h3>
                 <p className="font-sans text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{pillar.body}</p>
               </div>
             ))}
@@ -105,7 +105,7 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-14">
             <p className="font-sans text-xs font-bold tracking-widest uppercase mb-3" style={{ color: "var(--accent)" }}>Reviews</p>
-            <h2 className="font-oswald text-4xl md:text-5xl text-white uppercase tracking-wide">What Homeowners Say</h2>
+            <h2 className="font-oswald text-4xl md:text-5xl text-[color:var(--text)] uppercase tracking-wide">What Homeowners Say</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {config.testimonials.slice(0, 3).map((t, i) => (
@@ -113,9 +113,9 @@ export default function AboutPage() {
                 <div className="flex gap-1">
                   {[...Array(t.stars)].map((_, j) => <Star key={j} className="w-4 h-4" style={{ fill: "var(--accent)", color: "var(--accent)" }} />)}
                 </div>
-                <p className="font-sans text-sm leading-relaxed italic" style={{ color: "rgba(255,255,255,0.8)" }}>&ldquo;{t.text}&rdquo;</p>
+                <p className="font-sans text-sm leading-relaxed italic" style={{ color: "var(--text)" }}>&ldquo;{t.text}&rdquo;</p>
                 <div className="mt-auto pt-5" style={{ borderTop: "1px solid var(--border)" }}>
-                  <p className="font-sans font-bold text-sm text-white">{t.author}</p>
+                  <p className="font-sans font-bold text-sm text-[color:var(--text)]">{t.author}</p>
                   <p className="font-sans text-xs tracking-wide" style={{ color: "var(--muted)" }}>{t.location}</p>
                 </div>
               </div>

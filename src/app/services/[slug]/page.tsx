@@ -29,17 +29,19 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
     <div className="flex flex-col w-full overflow-x-hidden">
       
       {/* ── HERO ── */}
-      <section className="relative flex items-center px-6 py-24 min-h-[40vh]" style={{ background: "var(--surface)" }}>
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={service.heroImage}
-            alt={service.name}
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.8)" }} />
-        </div>
+      <section className="relative flex items-center px-6 py-24 min-h-[40vh]" style={{ background: service.heroImage ? "var(--surface)" : "var(--accent-dark)" }}>
+        {service.heroImage && (
+          <div className="absolute inset-0 z-0">
+            <Image
+              src={service.heroImage}
+              alt={service.name}
+              fill
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.8)" }} />
+          </div>
+        )}
         <div className="relative z-10 container mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full font-sans text-xs font-bold tracking-widest uppercase" style={{ background: "var(--accent-dark)", color: "var(--text)" }}>
             Service Detail
@@ -62,7 +64,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             
             {/* Overview */}
             <div>
-              <h2 className="font-oswald text-2xl text-white uppercase tracking-wide mb-4">Overview</h2>
+              <h2 className="font-oswald text-2xl text-[color:var(--text)] uppercase tracking-wide mb-4">Overview</h2>
               <p className="font-sans text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>
                 {service.description}
               </p>
@@ -70,7 +72,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
 
             {/* Features */}
             <div>
-              <h2 className="font-oswald text-2xl text-white uppercase tracking-wide mb-6">What We Include</h2>
+              <h2 className="font-oswald text-2xl text-[color:var(--text)] uppercase tracking-wide mb-6">What We Include</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {service.features.map((feat, i) => (
                   <div key={i} className="flex items-start gap-3 p-4 rounded-lg" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
@@ -84,11 +86,11 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             {/* FAQ */}
             {service.faq && service.faq.length > 0 && (
               <div>
-                <h2 className="font-oswald text-2xl text-white uppercase tracking-wide mb-6">Common Questions</h2>
+                <h2 className="font-oswald text-2xl text-[color:var(--text)] uppercase tracking-wide mb-6">Common Questions</h2>
                 <div className="flex flex-col gap-4">
                   {service.faq.map((faq, i) => (
                     <details key={i} className="group rounded-lg overflow-hidden [&_summary::-webkit-details-marker]:hidden" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-                      <summary className="font-sans text-base font-bold text-white p-5 cursor-pointer flex justify-between items-center outline-none">
+                      <summary className="font-sans text-base font-bold text-[color:var(--text)] p-5 cursor-pointer flex justify-between items-center outline-none">
                         {faq.q}
                         <ChevronDown className="w-5 h-5 transition-transform duration-300 group-open:rotate-180" style={{ color: "var(--accent)" }} />
                       </summary>
@@ -106,7 +108,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           {/* Sidebar / Form */}
           <div className="lg:col-span-1">
             <div className="sticky top-28 p-6 rounded-xl" style={{ background: "var(--surface)", border: "1px solid var(--border)", borderTop: "3px solid var(--accent)" }}>
-              <h3 className="font-oswald text-2xl text-white uppercase tracking-wide mb-2">Get an Estimate</h3>
+              <h3 className="font-oswald text-2xl text-[color:var(--text)] uppercase tracking-wide mb-2">Get an Estimate</h3>
               <p className="font-sans text-sm mb-6" style={{ color: "var(--muted)" }}>
                 Interested in our {service.name.toLowerCase()} services? Request a free written estimate today.
               </p>

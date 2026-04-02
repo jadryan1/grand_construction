@@ -6,15 +6,15 @@
 }
 
 :root {
-  --accent:      #8B2030;
-  --accent-dark: #6a1824;
-  --accent-glow: rgba(139, 32, 48, 0.22);
-  --bg:          #0f0f0f;
-  --surface:     #1a1a1a;
-  --surface2:    #222222;
-  --border:      #2e2e2e;
-  --text:        #f0f0f0;
-  --muted:       #9a9a9a;
+  --accent:      #2563EB; /* Royal Blue */
+  --accent-dark: #1D4ED8;
+  --accent-glow: rgba(37, 99, 235, 0.15);
+  --bg:          #FAFAFA; /* Light mode */
+  --surface:     #FFFFFF;
+  --surface2:    #F3F4F6;
+  --border:      #E5E7EB;
+  --text:        #111827;
+  --muted:       #6B7280;
 }
 
 @layer base {
@@ -35,6 +35,20 @@
 }
 
 @layer utilities {
+  .card-light {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-light:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px var(--accent-glow);
+  }
+
+  /* To migrate any component using card-dark without manually finding them easily: */
   .card-dark {
     background-color: var(--surface);
     border: 1px solid var(--border);

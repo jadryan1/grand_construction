@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { Menu, X, Phone } from "lucide-react";
 import { config } from "@/config/client";
 
@@ -46,14 +47,15 @@ export function Navbar() {
       <div className="flex items-center w-full max-w-7xl mx-auto">
 
         {/* ── Logo ── */}
-        <Link href="/" className="shrink-0">
-          <div className="flex flex-col leading-none">
-            <span className="font-oswald text-white text-xl tracking-[0.12em] uppercase font-bold">
-              Grand NJ
-            </span>
-            <span className="font-oswald text-[10px] tracking-[0.3em] uppercase font-medium" style={{ color: "var(--accent)" }}>
-              Construction LLC
-            </span>
+        <Link href="/" className="shrink-0 flex items-center gap-2">
+          <div className="relative w-36 h-12">
+            <Image 
+              src="/images/bushka/Logo1.webp" 
+              alt="Bushka Remodeling Logo" 
+              fill 
+              className="object-contain object-left"
+              priority
+            />
           </div>
         </Link>
 
@@ -67,7 +69,8 @@ export function Navbar() {
                 href={link.href}
                 className="font-oswald text-[0.85rem] tracking-[0.15em] uppercase transition-colors duration-150 shrink-0"
                 style={{
-                  color: isActive ? "var(--accent)" : "rgba(255,255,255,0.85)",
+                  // Inverse nav item color logic based on if we are overlaid on hero or solid bg
+                  color: isActive ? "var(--accent)" : (solid ? "var(--text)" : "var(--bg)"),
                   borderBottom: isActive ? "2px solid var(--accent)" : "2px solid transparent",
                   paddingBottom: "3px",
                 }}
@@ -82,8 +85,13 @@ export function Navbar() {
         <div className="hidden md:flex flex-col items-end gap-1.5 shrink-0 ml-8">
           <a
             href={`tel:${config.phoneRaw}`}
-            className="flex items-center gap-2 px-4 py-1.5 rounded-full text-white font-sans font-semibold text-[0.7rem] tracking-widest uppercase transition-colors"
-            style={{ background: "var(--surface2)", border: "1px solid var(--border)", whiteSpace: "nowrap" }}
+            className="flex items-center gap-2 px-4 py-1.5 rounded-full font-sans font-semibold text-[0.7rem] tracking-widest uppercase transition-colors"
+            style={{ 
+              background: solid ? "var(--surface2)" : "rgba(255,255,255,0.2)", 
+              color: solid ? "var(--text)" : "var(--bg)",
+              border: `1px solid ${solid ? 'var(--border)' : 'rgba(255,255,255,0.3)'}`, 
+              whiteSpace: "nowrap" 
+            }}
           >
             <Phone className="w-3 h-3 shrink-0" />
             {config.phone}
@@ -99,9 +107,10 @@ export function Navbar() {
 
         {/* ── Mobile hamburger ── */}
         <button
-          className="md:hidden text-white ml-auto active:scale-95 transition-transform"
+          className="md:hidden ml-auto active:scale-95 transition-transform"
           onClick={() => { setIsOpen(true); document.body.style.overflow = "hidden"; }}
           aria-label="Open menu"
+          style={{ color: solid ? "var(--text)" : "var(--bg)" }}
         >
           <Menu className="w-7 h-7" />
         </button>
@@ -126,7 +135,7 @@ export function Navbar() {
           width: "75vw",
           height: "100dvh",
           background: "var(--bg)",
-          borderLeft: "1px solid rgba(139,32,48,0.4)",
+          borderLeft: "1px solid var(--border)",
           padding: "28px 24px",
           transform: isOpen ? "translateX(0)" : "translateX(100%)",
           transition: "transform 0.3s ease",
@@ -136,14 +145,18 @@ export function Navbar() {
         {/* Top row */}
         <div className="flex items-center justify-between mb-6">
           <Link href="/" onClick={() => { setIsOpen(false); document.body.style.overflow = ""; }}>
-            <div className="flex flex-col leading-none">
-              <span className="font-oswald text-white text-base tracking-widest uppercase font-bold">Grand NJ</span>
-              <span className="font-oswald text-[9px] tracking-[0.3em] uppercase" style={{ color: "var(--accent)" }}>Construction LLC</span>
+            <div className="relative w-32 h-10">
+              <Image 
+                src="/images/bushka/Logo1.webp" 
+                alt="Bushka Remodeling Logo" 
+                fill 
+                className="object-contain object-left"
+              />
             </div>
           </Link>
           <button
             onClick={() => { setIsOpen(false); document.body.style.overflow = ""; }}
-            style={{ background: "none", border: "none", color: "#ffffff", cursor: "pointer" }}
+            style={{ background: "none", border: "none", color: "var(--text)", cursor: "pointer" }}
             aria-label="Close menu"
           >
             <X className="w-6 h-6" />
@@ -162,7 +175,7 @@ export function Navbar() {
                 onClick={() => { setIsOpen(false); document.body.style.overflow = ""; }}
                 className="font-oswald block py-4 text-[1.6rem] tracking-[0.12em] uppercase"
                 style={{
-                  color: isActive ? "var(--accent)" : "#ffffff",
+                  color: isActive ? "var(--accent)" : "var(--text)",
                   borderBottom: "1px solid var(--border)",
                 }}
               >
@@ -178,8 +191,8 @@ export function Navbar() {
           <a
             href={`tel:${config.phoneRaw}`}
             onClick={() => { setIsOpen(false); document.body.style.overflow = ""; }}
-            className="flex items-center justify-center gap-2 w-full py-4 rounded-xl font-sans font-bold text-white text-sm tracking-widest uppercase"
-            style={{ background: "var(--surface2)", border: "1px solid var(--border)" }}
+            className="flex items-center justify-center gap-2 w-full py-4 rounded-xl font-sans font-bold text-sm tracking-widest uppercase"
+            style={{ background: "var(--surface2)", border: "1px solid var(--border)", color: "var(--text)" }}
           >
             <Phone className="w-4 h-4" />
             {config.phone}
